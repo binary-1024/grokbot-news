@@ -1,0 +1,247 @@
+# Grok Bot 使用指南
+
+> 说明：这是 Kevin 的个人使用指南，镜像自他在 Grok Bot 中维护的 Page，每周刷新一次。内容整理自公开资料，并非 xAI、SpaceXAI 或 Cursor 的官方文档。
+
+基于官方文档、官方指南、X 帖子与第三方评测整理：Grok Bot 到底用来做什么、哪些任务最适合交给它、怎么写需求、怎么省额度、有哪些坑。
+
+## 目录
+
+- [一句话定位](#一句话定位)
+- [核心能力](#核心能力)
+- [真实使用场景](#真实使用场景)
+  - [工作场景](#工作场景)
+  - [个人场景](#个人场景)
+- [适合与不适合的任务](#适合与不适合的任务)
+- [高效使用方法与提示词模板](#高效使用方法与提示词模板)
+- [推荐上手路径](#推荐上手路径)
+- [用量与成本](#用量与成本)
+- [已知限制与注意事项](#已知限制与注意事项)
+- [资讯来源](#资讯来源)
+- [更新记录](#更新记录)
+
+## 一句话定位
+
+> **定位：** Grok Bot 是一个“自带云电脑的 AI 同事”：你在聊天里交代工作，它在你的应用和一台常驻云电脑上把事做完，并能按计划或事件自动运行，你关掉电脑它也继续干活。
+
+- 官方说法：Bot 是“有名字、有职责、有自己对话和逐步积累上下文的长期 AI 队友”（[docs.x.ai/grok-bot/bots](https://docs.x.ai/grok-bot/bots)）。
+- 真正的价值不在“回答问题”，而在“交付结果”：草稿、报告、表格、页面、比价清单、已填好的表单。
+- 最佳用法是三级递进：先当助理 → 把重复的活交给专职 Bot → 多个 Bot 组队完成大目标（[docs.x.ai/grok-bot/use-cases](https://docs.x.ai/grok-bot/use-cases)）。
+- 时间线：2026-08-11 公测（据 X 新闻摘要），2026-11-11 官方发布 1.0（[x.com/bot/status/2120582957782200586](https://x.com/bot/status/2120582957782200586)）。
+
+## 核心能力
+
+| 能力 | 怎么用 | 要点 |
+| --- | --- | --- |
+| 云电脑 | 浏览器、终端、文件系统，常驻在线 | 所有 Bot 共用一台，可随时打开看它操作 |
+| 连接应用 | Gmail、日历、Slack、Notion、Drive、GitHub 等 | 支持 MCP 与插件；比点网页更可靠 |
+| 记忆 | 每个 Bot 记自己的规则与工作日志 | 姓名、时区等少量信息所有 Bot 共享 |
+| Skill（技能） | 把跑通的流程存成可复用说明 | 所有 Bot 共享同一个私有技能库 |
+| Routine（例行任务） | 定时或事件触发（Slack、GitHub、邮件、Webhook 等） | 云端运行；新建后等下次时间点，可先 Test |
+| 多 Bot 协作 | Bot 之间互相发消息、交接 | 主 Bot 统筹，专职 Bot 各管一摊 |
+| Pages | 报告、备忘录、仪表盘 | 可让 Bot 持续更新同一页面 |
+| 安全登录 | Vault、1Password、Secure Form | 密码直接填入网页，Bot 看不到 |
+| 审批 | Auto Review + 自定义“先问我”规则 | 发送、发布、删除、付款建议设为先问 |
+| 写代码 | 把任务交给 Cursor 云端 Agent | Bot 负责整理上下文和写提示词 |
+| 电话/会议/购物/出行 | 外呼电话、加入会议、比价下单、订机酒 | 均为 2026 年 10–11 月陆续上线 |
+
+来源：[docs.x.ai/grok-bot/how-grok-bot-works](https://docs.x.ai/grok-bot/how-grok-bot-works)、[docs.x.ai/grok-bot/skills-routines-and-automations](https://docs.x.ai/grok-bot/skills-routines-and-automations)，以及官方账号 @bot 的功能发布帖（见文末资讯来源）。
+
+## 真实使用场景
+
+以下均来自公开帖子或官方指南，标注出处；数字为发帖人自述，未经独立核实。
+
+### 工作场景
+
+| 场景 | 说明 | 出处 |
+| --- | --- | --- |
+| 收件箱守门员（只读） | 读邮件、Slack、私信，只上报约 3 件真正又急又重要的事；作者特意设为只读。 | [官方指南](https://x.ai/bot/guides/grok-bot-for-work) |
+| 每日情报简报 | 每天 8 点和 17 点汇总：公司动态、待跟进事项、会前需知。 | [官方指南](https://x.ai/bot/guides/grok-bot-for-work) |
+| 日历助理 | 保护专注时间、标出冲突，确认后才改日历或发邀请。 | [官方指南](https://x.ai/bot/guides/grok-bot-for-work) |
+| 客服工单批处理 | 官方称一次故障中约 10 分钟清理 204 张工单，由一名工程师批量审批。 | [@bot](https://x.com/bot/status/2112645531076096330) |
+| 全员数据助手 | PM 查产品用量、市场查活动效果、做仪表盘。 | [@bot](https://x.com/bot/status/2117349540168876334) |
+| 保险续保资料整理 | 8 个州的工伤险续保约 15 分钟整理完，手工需一两天。 | [@LouZettler](https://x.com/LouZettler/status/2124979256342016249) |
+| 编码外循环 | Bot 从 Slack、Notion、GitHub 收集上下文，写好提示词交给 Cursor 云端 Agent 实际写代码。 | [官方指南](https://x.ai/bot/guides/grok-bot-101) |
+| 代码库索引与主动建议 | 接入 GitHub 和数据库后建索引，之后主动提建议、做规划分析。 | [@0xdanny_mei](https://x.com/0xdanny_mei/status/2122894337549971503) |
+
+> Grok Bot 并不是在写代码。它写出我本来会写的提示词，再交给 Cursor 里专门的编码工具去做。
+>
+> — Matt Palmer，[Grok Bot 101](https://x.ai/bot/guides/grok-bot-101)（译）
+
+### 个人场景
+
+| 场景 | 说明 | 出处 |
+| --- | --- | --- |
+| 未回复评论提醒 | 每天把所有还没回的评论链接发给她，由她本人逐条回复。 | [@icreatelife](https://x.com/icreatelife/status/2111127599028076885) |
+| 退货与订单 | 散步时让 Bot 从邮件里找订单并填好退货表，只剩打印标签。 | [博客（usinggrokbot.com）](https://usinggrokbot.com/) |
+| 电话办事 | 外呼电话处理处方续药、运营商问题（官方 2026-11-04 上线电话功能）。 | [@bot](https://x.com/bot/status/2118043939592942052) |
+| X 关注清理 | 找出“互关”名单里没有回关的账号，自己手动取关。 | [@Jacky_2027](https://x.com/Jacky_2027/status/2122445177411567848) |
+| 出版家书 | 把两卷家族史扫描件整理成 478 页大字版书，并走完亚马逊出版流程。 | [@LouZettler](https://x.com/LouZettler/status/2124700288594370978) |
+| 旧设备复活 | iRobot 停止云服务后，Bot 在家庭网络找到扫地机并做了本地控制网页。 | [@DutchMartin](https://x.com/DutchMartin/status/2124780290774323513) |
+| 个人 CRM | 把 X 上关注的 800–900 人整理成 Notion 私人 CRM，出差时约见。 | [官方指南](https://x.ai/bot/guides/grok-bot-101) |
+
+> 不是自动回复，只是不让任何一个人被漏掉。
+>
+> — [@icreatelife](https://x.com/icreatelife/status/2111127599028076885)（译）
+
+## 适合与不适合的任务
+
+### 任务适配矩阵
+
+横轴：一次性 → 重复 / 定时；纵轴：难验证、不可逆 → 易验证、可先审批。
+
+| | 一次性 | 重复 / 定时 |
+| --- | --- | --- |
+| **易验证、可先审批** | 单次委托：研究成报告、出行比价（不下单）、无 API 网站填表 | 最佳区：做成 Routine：晨报 / 资讯摘要、收件箱分拣（只读+草稿）、竞品 / 价格监控 |
+| **难验证、不可逆** | 不建议交给 Bot：敏感账户操作 | 先做成 Skill，严格审批：代你直接发信 / 发帖、全自动交易 |
+
+此矩阵为根据官方文档与用户反馈的归纳，不是官方分类。
+
+### 适合
+
+- ✅ 定时监控、摘要、日报周报（官方首推）
+- ✅ 收件箱 / Slack 分拣，只出草稿不直接发
+- ✅ 多来源研究，带链接的报告或 Page
+- ✅ 没有 API 的网站：表单、比价、后台操作
+- ✅ 会前准备、行程比价、报销匹配
+- ✅ 整理上下文后交给编码 Agent
+- ✅ 多个专职 Bot 组成流水线，最后由你审批
+
+### 不适合或需谨慎
+
+- ⚠️ 无人审批直接对外发送、发布、付款
+- ⚠️ 需要长时间不间断运行的重型任务
+- ⚠️ 全自动交易等高风险自动化
+- ⚠️ 银行等敏感账户（所有 Bot 共享登录态）
+- ⚠️ 需要强合规审计的流程（第三方评测指出缺少合规认证说明）
+- ⚠️ 你自己都说不清流程的模糊任务
+
+### 任务类型适配度
+
+| 任务类型 | 适配度 | 建议做法 |
+| --- | --- | --- |
+| 定时资讯 / 监控 | 高 | Routine + 固定输出格式，没新内容就别打扰 |
+| 收件箱分拣 | 高 | 只读 + 草稿，发送设“先问我” |
+| 研究成报告 | 高 | 要求逐条附来源链接，产出 Page |
+| 浏览器网页任务 | 中高 | 登录用 Vault / Secure Form，验证码由你接手 |
+| 编码 | 中 | Bot 做规划，交给 Cursor 云端 Agent 或其他编码工具 |
+| 购物 / 订票 | 中 | 先比价出清单，付款逐笔审批；部分站点会拦自动结账 |
+| 对外代发消息 | 低 | 只出草稿，由你发送 |
+
+## 高效使用方法与提示词模板
+
+- 先用一次性任务跑通，再存成 Skill，最后才做成 Routine（官方推荐顺序）。
+- 一个 Bot 一个职责；新活先找主 Bot，同类请求反复出现再拆出专职 Bot。
+- 持久规则让 Bot“记住”，单次任务细节写在消息里。
+- 价格、预算等会变的数字让 Bot 现查，别依赖记忆。
+- 每个提示词写清：数据来源、输出格式、审批边界、数据源失败时怎么办。
+- 要求“没有新内容就保持安静”，并“断言前先打开原文核实”。
+- 像对新员工一样描述流程，也可以录屏演示一次让它学。
+
+**模板一：定时资讯监控（适合你要的 X 资讯收录）**
+
+```text
+每天早上 9:00（Asia/Shanghai），在 X 和网页上搜索「<主题关键词>」过去 24 小时的新内容。
+来源优先：官方账号 <@账号>、官方文档 <网址>、高互动用户帖。
+输出：最多 5 条，每条 = 一句话要点 + 为什么重要 + 原文链接；按重要性排序。
+规则：断言前先打开原帖核实；没有新内容就只回复“今日无更新”；不要转发、点赞或代我发帖。
+如果某个来源打不开，在结尾列出，不要用旧数据顶替。
+```
+
+**模板二：收件箱分拣（改写自官方 starter prompt）**
+
+```text
+把我的未读邮件分成：紧急 / 需要回复 / 仅供参考。
+只为“紧急”起草回复，所有草稿留给我确认，不要发送任何东西。
+每条注明发件人、一句话原因和邮件链接。
+```
+
+**模板三：研究成报告**
+
+```text
+调研「<问题>」，至少查 5 个独立来源（官方、媒体、社区讨论各至少一个）。
+产出一个 Page：结论在前，对比表格居中，每个事实后附来源链接。
+查不到或互相矛盾的信息单独列为“未核实”，不要编造。
+```
+
+**模板四：把跑通的流程存成 Skill，再做成 Routine**
+
+```text
+把我们刚才的流程存成一个 skill，叫「<名称>」：写清楚什么时候用、需要哪些应用权限、步骤、怎么检查结果、输出格式，以及哪些动作必须先问我。
+然后建一个 routine：每个工作日 8:00（Asia/Shanghai）运行这个 skill，结果发在这个对话里；数据源不可用时报告失败，不要用旧数据。
+```
+
+**模板五：给专职 Bot 定岗（参考官方 Bot 三字段：名字 / 头衔 / 描述）**
+
+```text
+名字：资讯侦察兵
+头衔：每日 AI 产品资讯
+描述：每个工作日扫描我关注的 X 账号和书签，挑出最值得关注的 3 条，按我的风格写摘要，等我批准后再归档到指定页面；从不代我发帖。
+```
+
+## 推荐上手路径
+
+1. **连接最常用的 2–3 个应用**：邮箱、日历优先；用 X 做资讯的话连上 X 连接器。没有连接器的网站让 Bot 用浏览器。
+2. **在主 Bot 里做一次性任务**：例如“总结过去一周 Grok Bot 在 X 上的新功能，附链接”，反复修改直到满意。
+3. **存成 Skill**：让 Bot 把流程、输出格式和审批边界写进 Skill。
+4. **做成 Routine 并核对**：打开 routine 看 When to run 和时区是否为 Asia/Shanghai，用 Test 先跑一次。
+5. **设置“先问我”规则**：在 Settings → General 的自定义规则里，为发送、发布、删除、付款加 Ask first。
+6. **拆出专职 Bot**：同一类请求反复出现、有自己的来源和节奏时，再新建专职 Bot，由主 Bot 统筹。
+7. **每周看一次用量**：问 Bot 本周哪些 Bot 和 routine 最耗额度，删掉低价值的定时任务。
+
+## 用量与成本
+
+| 方案 | 月费 | 相对用量 | 含 Grok Bot |
+| --- | --- | --- | --- |
+| Plus | $8 | 基准 | 否 |
+| Premium | $30 | 4x | 是 |
+| Super | $100 | 15x | 是 |
+| Ultra | $200 | 50x | 是 |
+
+- Grok Bot、Grok 应用和 Cursor 共用一个每周刷新的额度池，不是单独计算（[docs.x.ai/x-subscription/pricing](https://docs.x.ai/x-subscription/pricing)）。
+- 用完可买 top-up 额度或等每周重置；在 grok.com/dashboard 的 Usage 查看剩余与重置时间。
+- 2026-11-02 前后大量用户反映额度消耗明显变快，第三方评测称马斯克表示服务成本相对收入过高（[codot.ai 评测](https://codot.ai/blog/calendar-comparisons/grok-bot-review-october-2026-pricing-what-it-does-well-and-alternatives)）；官方 2026-11-09 为所有用户重置过一次周额度（[x.com/bot/status/2119871982946971659](https://x.com/bot/status/2119871982946971659)）。
+- 社区省额度经验：Bot 之间的对话很耗额度（有用户称占其 47%），减少群聊闲聊、拆分超长对话、重活交给自有编码工具，Bot 只做调度（@AzoCheng、@fankaishuoai、@zshjzls）。
+
+## 已知限制与注意事项
+
+- 额度是最常见的抱怨：常驻 Agent 很耗 token，Hacker News 6 个相关讨论中 3 个提到（[crewmark.ai 统计](https://crewmark.ai/blog/grok-bot-reviews)）。
+- 所有 Bot 共用一台电脑、同一套浏览器登录和文件；不同 Bot 不是安全边界，删除 Bot 也不会清除登录态。
+- 稳定性：有用户反映浏览器卡死、云电脑重置导致安装的软件和中途任务丢失；官方文档也提示“更新电脑”后需重装软件。
+- 提示词注入风险依然存在：官方称审批检查能降低但不能消除风险，不可逆操作务必设“先问我”。
+- 部分网站会拦截自动结账；验证码、单点登录、通行密钥需要你接手电脑。
+- 记忆可能过期，变化的数字要现查。
+- 故障先看 status.cursor.com 的 Grok Bot 状态，别急着重置电脑；支持邮箱 support@x.ai。
+
+> 机器大约每 1–2 周会无预警重置一次，装好的包和运行到一半的任务都没了……目前只适合一次性用途。
+>
+> — isaiahfong，[Hacker News](https://news.ycombinator.com/item?id=50058001)（译）
+
+> 它本可以回复所有消息，但我把它设成了只读。它的职责是找出真正的火情，帮我决定把时间花在哪里。
+>
+> — Josh Kim，[Grok Bot for Work](https://x.ai/bot/guides/grok-bot-for-work)（译）
+
+## 资讯来源
+
+- [Grok Bot 官方文档首页](https://docs.x.ai/grok-bot) — docs.x.ai
+- [How Grok Bot Works（工作原理与最佳实践）](https://docs.x.ai/grok-bot/how-grok-bot-works) — docs.x.ai
+- [Use Cases（官方用例与 starter prompts）](https://docs.x.ai/grok-bot/use-cases) — docs.x.ai
+- [Skills and routines](https://docs.x.ai/grok-bot/skills-routines-and-automations) — docs.x.ai
+- [Troubleshooting](https://docs.x.ai/grok-bot/troubleshooting) — docs.x.ai
+- [Grok Bot Guides（19 篇官方实战指南）](https://x.ai/bot/guides) — x.ai
+- [Grok Bot 101](https://x.ai/bot/guides/grok-bot-101) — x.ai，2026-09-11
+- [Grok Bot for Work](https://x.ai/bot/guides/grok-bot-for-work) — x.ai，2026-09-24
+- [定价与方案](https://x.ai/pricing) — x.ai
+- [X Subscription 定价文档](https://docs.x.ai/x-subscription/pricing) — docs.x.ai
+- [官方账号 @bot](https://x.com/bot) — x.com
+- [用户案例聚合 usinggrokbot.com](https://usinggrokbot.com/) — usinggrokbot.com
+- [Hacker News 用户评价汇总](https://crewmark.ai/blog/grok-bot-reviews) — crewmark.ai
+- [早期 beta 评测（安全与共享电脑）](https://www.eesel.ai/blog/grok-bot-review) — eesel.ai
+- [定价与额度收紧评测（竞品方撰写）](https://codot.ai/blog/calendar-comparisons/grok-bot-review-october-2026-pricing-what-it-does-well-and-alternatives) — codot.ai
+- [HN 讨论：托管 Agent 与 Grok Bot 稳定性](https://news.ycombinator.com/item?id=50058001) — news.ycombinator.com
+
+## 更新记录
+
+| 日期 | 内容 |
+| --- | --- |
+| 2026-11-29 | 首版：整理官方文档与指南、@bot 功能发布、X 中英文用户案例、HN 与第三方评测。 |
+
