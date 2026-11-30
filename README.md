@@ -37,10 +37,10 @@
 | 记忆 | 每个 Bot 记自己的规则与工作日志 | 姓名、时区等少量信息所有 Bot 共享 |
 | Skill（技能） | 把跑通的流程存成可复用说明 | 所有 Bot 共享同一个私有技能库 |
 | Routine（例行任务） | 定时或事件触发（Slack、GitHub、邮件、Webhook 等） | 云端运行；新建后等下次时间点，可先 Test |
-| 多 Bot 协作 | Bot 之间互相发消息、交接 | 主 Bot 统筹，专职 Bot 各管一摊 |
+| 多 Bot 协作 | Bot 之间互相发消息、交接 | 主 Bot 统筹，专职 Bot 各管一摊；1.3.0 起在 Slack 里交接的结果回到你的私信，并带 Connect 按钮 |
 | Pages | 报告、备忘录、仪表盘 | 可让 Bot 持续更新同一页面 |
 | 安全登录 | Vault、1Password、Secure Form | 密码直接填入网页，Bot 看不到 |
-| 审批 | Auto Review + 自定义“先问我”规则 | 发送、发布、删除、付款建议设为先问 |
+| 审批 | Auto Review + 自定义“先问我”规则 + 按工具设权限 | 连接器页面可把每个工具设为 Always allow / Auto-review / Needs approval / Blocked（2026-11-18 更新）；发送、发布、删除、付款建议设为先问 |
 | 写代码 | 把任务交给 Cursor 云端 Agent | Bot 负责整理上下文和写提示词 |
 | 电话/会议/购物/出行 | 外呼电话、加入会议、比价下单、订机酒 | 均为 2026 年 10–11 月陆续上线 |
 
@@ -61,6 +61,7 @@
 | 全员数据助手 | PM 查产品用量、市场查活动效果、做仪表盘。 | [@bot](https://x.com/bot/status/2117349540168876334) |
 | 保险续保资料整理 | 8 个州的工伤险续保约 15 分钟整理完，手工需一两天。 | [@LouZettler](https://x.com/LouZettler/status/2124979256342016249) |
 | 编码外循环 | Bot 从 Slack、Notion、GitHub 收集上下文，写好提示词交给 Cursor 云端 Agent 实际写代码。 | [官方指南](https://x.ai/bot/guides/grok-bot-101) |
+| 十几个 Bot 的“幕僚长”团队 | 小屋、保险、家族史、老年科技群各一个 Bot，由一个 Chief of Staff Bot 把请求分派给对应的 Bot，各自保留记忆。 | [@LouZettler](https://x.com/LouZettler/status/2125629373143208092) |
 | 代码库索引与主动建议 | 接入 GitHub 和数据库后建索引，之后主动提建议、做规划分析。 | [@0xdanny_mei](https://x.com/0xdanny_mei/status/2122894337549971503) |
 
 > Grok Bot 并不是在写代码。它写出我本来会写的提示词，再交给 Cursor 里专门的编码工具去做。
@@ -199,6 +200,8 @@
 
 - Grok Bot、Grok 应用和 Cursor 共用一个每周刷新的额度池，不是单独计算（[docs.x.ai/x-subscription/pricing](https://docs.x.ai/x-subscription/pricing)）。
 - 用完可买 top-up 额度或等每周重置；在 grok.com/dashboard 的 Usage 查看剩余与重置时间。
+- 2026-11-26 Grok Bot 团队的 Sam Sokolin 称：同一套餐用量约多 11%，routine 最多多 50%，原因是 routine 框架对简单重复的步骤不再调用模型（[原帖](https://x.com/SamSokolin/status/2126027973568466949)）。这是团队成员发帖，不是 changelog 条目。
+- 达到周上限时可选“Help us improve Grok Bot”里的 Allow 立即重置额度，代价是此后的交互会用于训练，且对 Grok Bot、Grok、Cursor 都生效（[changelog](https://x.ai/changelog/bot)，2026-11-13）。聊天里有客户或机密数据的话不建议开。
 - 2026-11-02 前后大量用户反映额度消耗明显变快，第三方评测称马斯克表示服务成本相对收入过高（[codot.ai 评测](https://codot.ai/blog/calendar-comparisons/grok-bot-review-october-2026-pricing-what-it-does-well-and-alternatives)）；官方 2026-11-09 为所有用户重置过一次周额度（[x.com/bot/status/2119871982946971659](https://x.com/bot/status/2119871982946971659)）。
 - 社区省额度经验：Bot 之间的对话很耗额度（有用户称占其 47%），减少群聊闲聊、拆分超长对话、重活交给自有编码工具，Bot 只做调度（@AzoCheng、@fankaishuoai、@zshjzls）。
 
@@ -209,6 +212,8 @@
 - 稳定性：有用户反映浏览器卡死、云电脑重置导致安装的软件和中途任务丢失；官方文档也提示“更新电脑”后需重装软件。
 - 提示词注入风险依然存在：官方称审批检查能降低但不能消除风险，不可逆操作务必设“先问我”。
 - 部分网站会拦截自动结账；验证码、单点登录、通行密钥需要你接手电脑。
+- Routine 依赖的连接器掉线后，会跳过后续定时运行，直到你重新登录；重连卡片会以通知和 Slack / Teams 私信发来（[changelog](https://x.ai/changelog/bot)，2026-11-18）。
+- 有用户称让 Bot 把 X 草稿从账号 A 改到账号 B 时，Bot 未经确认就发了帖（[原帖](https://x.com/zizizizzzz2/status/2127204436288409669)，单个案例，未核实）。发帖建议一律设为“先问我”。
 - 记忆可能过期，变化的数字要现查。
 - 故障先看 status.cursor.com 的 Grok Bot 状态，别急着重置电脑；支持邮箱 support@x.ai。
 
@@ -230,6 +235,7 @@
 - [Grok Bot Guides（19 篇官方实战指南）](https://x.ai/bot/guides) — x.ai
 - [Grok Bot 101](https://x.ai/bot/guides/grok-bot-101) — x.ai，2026-09-11
 - [Grok Bot for Work](https://x.ai/bot/guides/grok-bot-for-work) — x.ai，2026-09-24
+- [官方更新日志 Changelog](https://x.ai/changelog/bot) — x.ai
 - [定价与方案](https://x.ai/pricing) — x.ai
 - [X Subscription 定价文档](https://docs.x.ai/x-subscription/pricing) — docs.x.ai
 - [官方账号 @bot](https://x.com/bot) — x.com
@@ -243,5 +249,5 @@
 
 | 日期 | 内容 |
 | --- | --- |
+| 2026-11-30 | 补充 1.3.0（11-24）Slack 交接、11-18 按工具设权限与 routine 掉线规则、11-26 用量提升约 11%（routine 最多 50%）、用训练数据换额度重置的取舍、一个多 Bot 团队案例和一则未经确认发帖的用户报告；新增官方 changelog 来源。 |
 | 2026-11-29 | 首版：整理官方文档与指南、@bot 功能发布、X 中英文用户案例、HN 与第三方评测。 |
-
