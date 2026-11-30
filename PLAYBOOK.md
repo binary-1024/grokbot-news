@@ -8,7 +8,7 @@
 
 ## Quality rubric
 1. 每类适合的任务都有至少一个带出处的真实案例。
-2. 每类适合的任务都有一个可直接复制的提示词模板。
+2. 开发和科研类任务都有可直接复制的提示词模板。
 3. "不适合 / 已知限制"一节反映最近 30 天的情况（额度、稳定性、安全）。
 4. 价格与额度信息注明日期和来源，超过 30 天未复核的要重新核实。
 5. 没有超过 90 天未复核的具体说法。
@@ -54,6 +54,8 @@
 | `"grok bot" (posted OR "without permission" OR "prompt injection" OR approval)` | 2026-11-30 新增：1/20（未经确认发帖报告） |
 | `"grok bot" ("improve grok bot" OR "usage reset" OR "free reset")` | 2026-11-30 新增：1/20（经 changelog 核实） |
 | 账号组合查询 `(from:LouZettler OR from:icreatelife OR …) (grok OR bot)` | 2026-11-30：与用例查询重叠 |
+| `(grokbot OR "grok bot") ("cloud agent" OR "outer loop" OR "pull request" OR CI) (github OR coding OR engineering)` | 2026-11-30 新增：开发用法，尚未扫描 |
+| `(grokbot OR "grok bot") (arxiv OR "research report" OR paper OR survey OR literature)` | 2026-11-30 新增：科研用法，尚未扫描 |
 
 ## Lessons
 - 2026-11-29：搜索结果里有"19 份官方指南"之类的刷屏营销帖，以及"DAU 60 万""中国不用翻墙"等无法核实的说法，一律不收录。
@@ -62,6 +64,7 @@
 - 2026-11-30：官方 changelog（x.ai/changelog/bot）是最可靠的功能来源，X 上的二手转述（如"1.3.0 支持 iPhone 操作按钮"）在 changelog 里查不到就不收录。
 - 2026-11-30：宽泛关键词查询噪音极高（刷屏营销、转译帖），收获全部来自定向查询（changelog、团队成员、具体问题词），下轮优先定向查询。
 - 2026-11-30：@testingcatalog 的未发布功能爆料（Quick Chat 热键）只作线索，等 changelog 出现再写进指南。
+- 2026-11-30：Kevin 反馈指南应主要针对开发和科研场景，购物比价对他没有用，因此不写购物模板，推荐任务里的购物表述只保留事实、不再作为重点。
 
 ## Open questions
 - cursor.com/grok-bot 页面抓取为空，官方产品页内容待补。
@@ -69,8 +72,8 @@
 - Reddit 讨论尚未直接查看。
 - 额度规则（与 Grok、Cursor 共用每周额度池）的最新官方说明：已部分回答（changelog 有用量重置与托盘规则），共享池本身仍待官方文档复核。
 - Sam Sokolin 说的 routine 框架优化细节（"more soon"）待跟进。
-- 指南目前缺少浏览器 / 购物 / 编码类任务的提示词模板（rubric 第 2 条最弱）。
 
 ## Run log
 - 2026-11-29：首版。指南 Page 建立，GitHub 镜像首次提交（43c6de1）。
 - 2026-11-30：扫描约 280 条帖子 + 新闻 10 条 + changelog；保留 7 条；指南 7 处修改；新增 core 来源 x.ai/changelog/bot、trial @SamSokolin / @testingcatalog；新增 4 条定向查询；rubric 8/9 通过（最弱：第 2 条提示词模板覆盖）。
+- 2026-11-30（续）：按 Kevin 反馈补开发与科研提示词模板，购物比价不写模板；修订 rubric 第 2 条为开发/科研模板覆盖。
