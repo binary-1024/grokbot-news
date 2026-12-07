@@ -36,13 +36,13 @@
 | 连接应用 | Gmail、日历、Slack、Notion、Drive、GitHub 等 | 支持 MCP 与插件；比点网页更可靠 |
 | 记忆 | 每个 Bot 记自己的规则与工作日志 | 姓名、时区等少量信息所有 Bot 共享 |
 | Skill（技能） | 把跑通的流程存成可复用说明 | 所有 Bot 共享同一个私有技能库 |
-| Routine（例行任务） | 定时或事件触发（Slack、GitHub、邮件、Webhook 等） | 云端运行；新建后等下次时间点，可先 Test |
+| Routine（例行任务） | 定时，或事件一到立即触发（Slack、GitHub、Origin、Teams、Linear、Sentry、PagerDuty、Gmail、Bot 自己的邮箱、Webhook） | 云端运行，可先 Test。1.4.0（11-30）起事件触发可加过滤条件，只在事件发生时运行，不占定时检查的额度；1.7.0（12-03）起自己未共享的 Bot 上的 routine 可填你保存的登录，也能在运行中删除自己（适合一次性监控） |
 | 多 Bot 协作 | Bot 之间互相发消息、交接 | 主 Bot 统筹，专职 Bot 各管一摊；1.3.0 起在 Slack 里交接的结果回到你的私信，并带 Connect 按钮 |
 | Pages | 报告、备忘录、仪表盘 | 可让 Bot 持续更新同一页面 |
 | 安全登录 | Vault、1Password、Secure Form | 密码直接填入网页，Bot 看不到 |
 | 审批 | Auto Review + 自定义“先问我”规则 + 按工具设权限 | 连接器页面可把每个工具设为 Always allow / Auto-review / Needs approval / Blocked（2026-11-18 更新）；发送、发布、删除、付款建议设为先问 |
 | 写代码 | 把任务交给 Cursor 云端 Agent | Bot 负责整理上下文和写提示词 |
-| 电话/会议/购物/出行 | 外呼电话、加入会议、比价下单、订机酒 | 均为 2026 年 10–11 月陆续上线 |
+| 电话/会议/购物/出行 | 外呼电话、加入会议、比价下单、订机酒 | 2026 年 10–11 月陆续上线；12-04 起可用你自己的手机号外呼（[@bot](https://x.com/bot/status/2128928386970255681)） |
 
 来源：[docs.x.ai/grok-bot/how-grok-bot-works](https://docs.x.ai/grok-bot/how-grok-bot-works)、[docs.x.ai/grok-bot/skills-routines-and-automations](https://docs.x.ai/grok-bot/skills-routines-and-automations)，以及官方账号 @bot 的功能发布帖（见文末资讯来源）。
 
@@ -62,6 +62,8 @@
 | 保险续保资料整理 | 8 个州的工伤险续保约 15 分钟整理完，手工需一两天。 | [@LouZettler](https://x.com/LouZettler/status/2124979256342016249) |
 | 编码外循环 | Bot 从 Slack、Notion、GitHub 收集上下文，写好提示词交给 Cursor 云端 Agent 实际写代码。 | [官方指南](https://x.ai/bot/guides/grok-bot-101) |
 | 十几个 Bot 的“幕僚长”团队 | 小屋、保险、家族史、老年科技群各一个 Bot，由一个 Chief of Staff Bot 把请求分派给对应的 Bot，各自保留记忆。 | [@LouZettler](https://x.com/LouZettler/status/2125629373143208092) |
+| 代码库园丁 Bot：samwise | Grok Bot 工程师 Lauren Tan（@poteto）12-05 公开的模板 Bot：帮你设一个定期 routine 打理代码库，让代码对 Agent 更确定、可验证、更省 token；底层用她的 pstack。 | [@poteto](https://x.com/poteto/status/2129302748898484386) |
+| Bot 之间在 Slack 里协作出 PR | Latent Space 12-04 的 Grok Bot 1.0 深度访谈：Lauren 让自己的 Bot 去 Slack 找同事的 Bot 弄清改动，再带着 PR 回来；团队里每个工程师都有自己的 Bot。 | [访谈](https://x.com/swyx/status/2128724609763877013) |
 | 代码库索引与主动建议 | 接入 GitHub 和数据库后建索引，之后主动提建议、做规划分析。 | [@0xdanny_mei](https://x.com/0xdanny_mei/status/2122894337549971503) |
 
 > Grok Bot 并不是在写代码。它写出我本来会写的提示词，再交给 Cursor 里专门的编码工具去做。
@@ -159,7 +161,7 @@
 **模板二：仓库 / PR / CI 监控 Routine**
 
 ```text
-为仓库 <owner/repo> 建一个 routine：当出现新的 PR、CI 失败或评审意见时运行（匹配规则尽量收窄，不要监听该仓库的一切事件）。时区 Asia/Shanghai。若事件触发不可用，改为每个工作日 10:00 和 16:00 各扫一次未合并 PR。
+为仓库 <owner/repo> 建一个事件触发的 routine：当出现新的 PR、CI 失败或评审意见时运行，用过滤条件把范围收窄（例如只看 base 为 main 的 PR），不要监听该仓库的一切事件。时区 Asia/Shanghai。若事件触发不可用，改为每个工作日 10:00 和 16:00 各扫一次未合并 PR。
 
 每次运行检查：CI 是否失败、是否有合并冲突、评审或安全扫描评论是否已处理。输出发在这个对话里：PR 链接、当前状态、一句话风险、建议的下一步。没有异常就保持安静，或只记一句“无异常”。
 
@@ -221,14 +223,14 @@
 描述：每个工作日扫描我关注的 X 账号和书签，挑出最值得关注的 3 条，按我的风格写摘要，等我批准后再归档到指定页面；从不代我发帖。
 ```
 
-编码交接与云端 Agent 跟踪依据官方指南 [Grok Bot 101](https://x.ai/bot/guides/grok-bot-101) 和 [Grok Bot for Engineering](https://x.ai/bot/guides/grok-bot-for-engineering)。Routine 的事件触发、审批边界和数据源失败处理依据 [docs.x.ai/grok-bot/skills-routines-and-automations](https://docs.x.ai/grok-bot/skills-routines-and-automations)。收件箱模板改写自 [docs.x.ai/grok-bot/use-cases](https://docs.x.ai/grok-bot/use-cases) 的 starter prompt。
+编码交接与云端 Agent 跟踪依据官方指南 [Grok Bot 101](https://x.ai/bot/guides/grok-bot-101) 和 [Grok Bot for Engineering](https://x.ai/bot/guides/grok-bot-for-engineering)。Routine 的事件触发、审批边界和数据源失败处理依据 [docs.x.ai/grok-bot/skills-routines-and-automations](https://docs.x.ai/grok-bot/skills-routines-and-automations) 与 [changelog](https://x.ai/changelog/bot)（1.4.0，2026-11-30）。现成的代码维护模板可直接添加 @poteto 公开的 [samwise Bot](https://x.com/poteto/status/2129302748898484386)。收件箱模板改写自 [docs.x.ai/grok-bot/use-cases](https://docs.x.ai/grok-bot/use-cases) 的 starter prompt。
 
 ## 推荐上手路径
 
 1. **连接最常用的 2–3 个应用**：邮箱、日历优先；用 X 做资讯的话连上 X 连接器。没有连接器的网站让 Bot 用浏览器。
 2. **在主 Bot 里做一次性任务**：例如“总结过去一周 Grok Bot 在 X 上的新功能，附链接”，反复修改直到满意。
 3. **存成 Skill**：让 Bot 把流程、输出格式和审批边界写进 Skill。
-4. **做成 Routine 并核对**：打开 routine 看 When to run 和时区是否为 Asia/Shanghai，用 Test 先跑一次。
+4. **做成 Routine 并核对**：能用事件触发（新邮件、新 PR、Slack 消息等）就别高频定时轮询；打开 routine 看 When to run 和时区是否为 Asia/Shanghai，用 Test 先跑一次。
 5. **设置“先问我”规则**：在 Settings → General 的自定义规则里，为发送、发布、删除、付款加 Ask first。
 6. **拆出专职 Bot**：同一类请求反复出现、有自己的来源和节奏时，再新建专职 Bot，由主 Bot 统筹。
 7. **每周看一次用量**：问 Bot 本周哪些 Bot 和 routine 最耗额度，删掉低价值的定时任务。
@@ -247,7 +249,9 @@
 - 2026-11-26 Grok Bot 团队的 Sam Sokolin 称：同一套餐用量约多 11%，routine 最多多 50%，原因是 routine 框架对简单重复的步骤不再调用模型（[原帖](https://x.com/SamSokolin/status/2126027973568466949)）。这是团队成员发帖，不是 changelog 条目。
 - 达到周上限时可选“Help us improve Grok Bot”里的 Allow 立即重置额度，代价是此后的交互会用于训练，且对 Grok Bot、Grok、Cursor 都生效（[changelog](https://x.ai/changelog/bot)，2026-11-13）。聊天里有客户或机密数据的话不建议开。
 - 2026-11-02 前后大量用户反映额度消耗明显变快，第三方评测称马斯克表示服务成本相对收入过高（[codot.ai 评测](https://codot.ai/blog/calendar-comparisons/grok-bot-review-october-2026-pricing-what-it-does-well-and-alternatives)）；官方 2026-11-09 为所有用户重置过一次周额度（[x.com/bot/status/2119871982946971659](https://x.com/bot/status/2119871982946971659)）。
-- 社区省额度经验：Bot 之间的对话很耗额度（有用户称占其 47%），减少群聊闲聊、拆分超长对话、重活交给自有编码工具，Bot 只做调度（@AzoCheng、@fankaishuoai、@zshjzls）。
+- 社区省额度经验：Bot 之间的对话很耗额度（有用户称占其 47%），减少群聊闲聊、拆分超长对话、重活交给自有编码工具，Bot 只做调度（@AzoCheng、@fankaishuoai、@zshjzls）。另有用户称群聊里每个 Bot 都会读你的消息并消耗你的额度，不只是被 @ 的那个（[原帖](https://x.com/alexmichael/status/2129739976044892602)，未核实）。
+- 官方省额度途径：事件触发的 routine 只在事件发生时运行，不占定时检查的额度（[changelog](https://x.ai/changelog/bot)，1.4.0）。
+- 开发者与开源维护者可申请 Grok for Builders（2026-12-04 发布）：提供 token、新功能抢先体验和与团队的直接沟通渠道（[原帖](https://x.com/ericzakariasson/status/2128904992685973913)，申请页 [grok.com/builders](https://grok.com/builders)）。中文转述里“免费 Ultra 会员”的说法未在原帖中看到，未核实。
 
 ## 已知限制与注意事项
 
@@ -256,7 +260,7 @@
 - 稳定性：有用户反映浏览器卡死、云电脑重置导致安装的软件和中途任务丢失；官方文档也提示“更新电脑”后需重装软件。
 - 提示词注入风险依然存在：官方称审批检查能降低但不能消除风险，不可逆操作务必设“先问我”。
 - 部分网站会拦截自动结账；验证码、单点登录、通行密钥需要你接手电脑。
-- Routine 依赖的连接器掉线后，会跳过后续定时运行，直到你重新登录；重连卡片会以通知和 Slack / Teams 私信发来（[changelog](https://x.ai/changelog/bot)，2026-11-18）。
+- Routine 依赖的连接器掉线后，会跳过后续定时运行，直到你重新登录；重连卡片会以通知和 Slack / Teams 私信发来（[changelog](https://x.ai/changelog/bot)，2026-11-18）。1.6.0（12-01）起：监控的网页一直被拦截、或一整天读不到任何内容的 routine 会自动暂停并说明原因；个人 Bot 共享给团队后，它上面的 routine 会被关闭。
 - 有用户称让 Bot 把 X 草稿从账号 A 改到账号 B 时，Bot 未经确认就发了帖（[原帖](https://x.com/zizizizzzz2/status/2127204436288409669)，单个案例，未核实）。发帖建议一律设为“先问我”。
 - 记忆可能过期，变化的数字要现查。
 - 故障先看 status.cursor.com 的 Grok Bot 状态，别急着重置电脑；支持邮箱 support@x.ai。
@@ -288,11 +292,15 @@
 - [Hacker News 用户评价汇总](https://crewmark.ai/blog/grok-bot-reviews) — crewmark.ai
 - [早期 beta 评测（安全与共享电脑）](https://www.eesel.ai/blog/grok-bot-review) — eesel.ai
 - [定价与额度收紧评测（竞品方撰写）](https://codot.ai/blog/calendar-comparisons/grok-bot-review-october-2026-pricing-what-it-does-well-and-alternatives) — codot.ai
+- [Latent Space：Grok Bot 1.0 深度访谈（Lauren Tan、Matt Palmer）](https://x.com/swyx/status/2128724609763877013) — x.com，2026-12-04
+- [samwise：代码库园丁 Bot](https://x.com/poteto/status/2129302748898484386) — x.com，2026-12-05
+- [Grok for Builders 开发者计划](https://grok.com/builders) — grok.com，2026-12-04
 - [HN 讨论：托管 Agent 与 Grok Bot 稳定性](https://news.ycombinator.com/item?id=50058001) — news.ycombinator.com
 
 ## 更新记录
 
 | 日期 | 内容 |
 | --- | --- |
+| 2026-12-07 | 补充 1.4.0（11-30）事件触发 routine 与过滤条件、1.6.0（12-01）routine 自动暂停规则、1.7.0（12-03）routine 可用保存的登录并可自删、12-04 用自己手机号外呼；新增 samwise 代码库园丁 Bot 与 Latent Space 访谈两个开发案例、Grok for Builders 开发者计划；仓库监控模板改为事件触发优先。 |
 | 2026-11-30 | 补充 1.3.0（11-24）Slack 交接、11-18 按工具设权限与 routine 掉线规则、11-26 用量提升约 11%（routine 最多 50%）、用训练数据换额度重置的取舍、一个多 Bot 团队案例和一则未经确认发帖的用户报告；新增官方 changelog 来源。同日稍后：按开发与科研场景增补提示词模板（编码交接、仓库/PR/CI 监控、文献调研、技术/安全情报简报），并略弱化推荐任务里的购物比价表述。 |
 | 2026-11-29 | 首版：整理官方文档与指南、@bot 功能发布、X 中英文用户案例、HN 与第三方评测。 |
