@@ -20,48 +20,46 @@
 ## Sources
 | 来源 | 类型 | 级别 | 距上次有用内容（周） | 备注 |
 |---|---|---|---|---|
-| @bot | X 账号 | core | 0 | 官方账号；窗口内大量中文自动回复，功能发布只看 `from:bot -is:reply` |
-| docs.x.ai/grok-bot | 网站 | core | 2 | 官方文档：use-cases、how-grok-bot-works、skills-routines-and-automations、troubleshooting |
-| x.ai/bot/guides | 网站 | core | 2 | 官方指南 |
-| x.ai/pricing、docs.x.ai/x-subscription/pricing | 网站 | core | 2 | 定价与额度 |
-| x.ai/changelog/bot | 网站 | core | 0 | 官方更新日志（有 RSS）；连续两轮最有用的来源（12-07：1.4.0/1.6.0/1.7.0） |
-| status.cursor.com | 网站 | watch | 2 | 服务状态 |
-| @LouZettler | X 账号 | watch | 1 | 几乎每天发用例 |
-| @icreatelife | X 账号 | watch | 2 | 英文用户 |
-| @BrianRoemmele | X 账号 | watch | 2 | 英文用户；本周以推广目录连接器和销售为主，未收录 |
-| @jimaggie | X 账号 | watch | 2 | 额度技巧 |
-| @fankaishuoai | X 账号 | watch | 2 | 中文：省额度、开源项目 |
-| @KimFull | X 账号 | watch | 2 | 中文周报 |
-| @mr_mofun | X 账号 | trial | 2 | 中文用户 |
-| @Jackywine | X 账号 | trial | 2 | 中文内容汇总 |
-| usinggrokbot.com | 网站 | trial | 2 | 用户案例聚合 |
-| crewmark.ai / eesel.ai / codot.ai 评测 | 网站 | trial | 2 | 第三方评测 |
-| Hacker News | 网站 | trial | 2 | 讨论（连续两轮未查，下轮补查） |
-| @SamSokolin | X 账号 | trial | 1 | Grok Bot 团队成员，额度与 routine 框架优化 |
-| @testingcatalog | X 账号 | trial | 2 | 未发布功能爆料（如 Quick Chat 热键），只作线索 |
-| @poteto（Lauren Tan） | X 账号 | trial | 0 | 2026-12-07 新增：Grok Bot 工程师，发布模板 Bot（samwise）与开发用法，贴合 Kevin 的开发场景 |
-| @swyx / Latent Space | X 账号 | trial | 0 | 2026-12-07 新增：Grok Bot 1.0 深度访谈 |
-| @ericzakariasson | X 账号 | trial | 0 | 2026-12-07 新增：Grok for Builders 开发者计划 |
+| @bot | X 账号 | core | 0 | 官方账号；功能发布只看 `from:bot -is:reply`（12-14：Page 留言修改、Point and Chat、Apple Watch） |
+| docs.x.ai/grok-bot | 网站 | core | 3 | 官方文档：use-cases、how-grok-bot-works、skills-routines-and-automations、troubleshooting |
+| x.ai/bot/guides | 网站 | core | 3 | 官方指南 |
+| x.ai/pricing、docs.x.ai/x-subscription/pricing | 网站 | core | 0 | 定价与额度；12-14 复核（文档 12-08 更新，仍为每周共享池） |
+| x.ai/changelog/bot | 网站 | core | 0 | 官方更新日志；连续三轮最有用（12-14：1.9.0–1.11.1） |
+| learn.grok.com（Grok University） | 网站 | trial | 0 | 2026-12-14 新增：官方免费课程与 Grok Bot Best Practices（20 条），线索来自 X 新闻 |
+| status.cursor.com | 网站 | watch | 0 | 服务状态；12-14 用于核对 12-10 故障说法（页面无 12-10 事件） |
+| @LouZettler | X 账号 | watch | 2 | 几乎每天发用例，多为个人生活场景，与 Kevin 开发/科研关注点重合少 |
+| @icreatelife | X 账号 | watch | 3 | 英文用户；再空一周即降级 |
+| @BrianRoemmele | X 账号 | watch | 3 | 英文用户；再空一周即降级 |
+| @jimaggie | X 账号 | watch | 3 | 多为功能复述，晚于 changelog；再空一周即降级 |
+| @fankaishuoai | X 账号 | watch | 3 | 中文：省额度、开源项目；再空一周即降级 |
+| @KimFull | X 账号 | watch | 3 | 中文周报，多为官方内容转述；再空一周即降级 |
+| @mr_mofun | X 账号 | trial | 3 | 中文用户 |
+| @Jackywine | X 账号 | trial | 3 | 中文内容汇总 |
+| usinggrokbot.com | 网站 | trial | 3 | 用户案例聚合 |
+| crewmark.ai / eesel.ai / codot.ai 评测 | 网站 | trial | 3 | 第三方评测 |
+| Hacker News | 网站 | trial | 3 | 12-14 用 hn.algolia.com API 查过，只有竞品 Show HN；再空一周即删 |
+| @SamSokolin | X 账号 | trial | 2 | Grok Bot 团队成员 |
+| @testingcatalog | X 账号 | trial | 3 | 未发布功能爆料（12-11：Collaborative Projects），只作线索 |
+| @poteto（Lauren Tan） | X 账号 | trial | 1 | Grok Bot 工程师；本周以泛编程帖为主 |
+| @swyx / Latent Space | X 账号 | trial | 1 | Grok Bot 1.0 深度访谈 |
+| @ericzakariasson | X 账号 | trial | 1 | 每次版本发布的要点汇总，可作 changelog 交叉核对 |
 
 ## Queries
 | 查询 | 上次收获（保留/扫描） |
 |---|---|
-| `"Grok Bot" -is:retweet` | 2026-11-30：0/25（"19 份官方指南"刷屏帖占大半）；12-07 未跑（连续零收获，再零一次即删） |
-| `(grokbot OR "grok bot") (routine OR workflow OR "use case" OR skill) -is:reply -is:retweet` | 2026-11-30：1/25；12-07：1/25（samwise 线索，回 @poteto 原帖核实） |
-| `(grokbot OR "grok bot") (limit OR broken OR reset OR expensive OR usage OR outage) -is:retweet` | 2026-11-30：0/25；12-07：1/25（群聊额度说法，标未核实）；@grok 自动回复占多数 |
-| `(grokbot OR "grok bot") lang:zh -is:retweet` | 2026-11-30：0/25；12-07：0/25（@bot 中文自动回复与交易晒单刷屏；第 2 次零收获） |
-| `from:bot -is:reply` | 2026-11-30：0/1；12-07：2/5（事件触发、本人号码外呼） |
-| X 新闻搜索 "Grok Bot"（最近 7 天） | 2026-11-30：线索 3 条（1.3.0、11% 用量、19 份指南），均回原文核实 |
-| `(grokbot OR "grok bot") ("1.3.0" OR changelog OR "new connector")` | 2026-11-30 新增：1/20（指向官方 changelog） |
-| `from:SamSokolin OR (sokolin "grok bot")` | 2026-11-30 新增：1/20 |
-| `"grok bot" (posted OR "without permission" OR "prompt injection" OR approval)` | 2026-11-30 新增：1/20（未经确认发帖报告） |
-| `"grok bot" ("improve grok bot" OR "usage reset" OR "free reset")` | 2026-11-30 新增：1/20（经 changelog 核实） |
-| 账号组合查询 `(from:LouZettler OR from:icreatelife OR …) (grok OR bot)` | 2026-11-30：与用例查询重叠 |
-| `(grokbot OR "grok bot") ("cloud agent" OR "pull request" OR github OR coding OR CI) -is:retweet` | 12-07：1/25（Latent Space 访谈线索） |
-| `(grokbot OR "grok bot") (arxiv OR research OR paper OR literature) -is:retweet` | 12-07：0/25（科研用法仍缺真实案例） |
-| `from:poteto -is:reply` | 2026-12-07 新增：1/15（samwise） |
-| `"lauren tan" (talk OR "latent space" OR youtube) grok bot -is:retweet` | 2026-12-07 新增：1/15（指向 @swyx 原帖） |
-| `from:ericzakariasson "Grok for Builders"` | 2026-12-07 新增：1/1 |
+| `(grokbot OR "grok bot") (routine OR workflow OR "use case" OR skill) -is:reply -is:retweet` | 11-30：1/25；12-07：1/25；12-14：0/25（@LouZettler 生活用例与"你的用例是什么"问答帖） |
+| `(grokbot OR "grok bot") (limit OR broken OR reset OR expensive OR usage OR outage) -is:retweet -from:grok -from:bot` | 12-07：1/25；12-14：3/25（额度投诉、故障后恢复旧备份、按月合并说法，均标未核实）；加 `-from:grok -from:bot` 后噪音明显下降 |
+| `(grokbot OR "grok bot") ("cloud agent" OR "pull request" OR github OR coding OR CI) -is:retweet` | 12-07：1/25；12-14：2/25（PR 合并队长、云端编码共用额度） |
+| `(grokbot OR "grok bot") (arxiv OR research OR paper OR literature OR 科研 OR 论文) -is:retweet -from:bot` | 12-14 改写（合并原 lang:zh 查询）：0/25（只有通用 Agent 科研指南线索） |
+| `from:bot -is:reply` | 12-07：2/5；12-14：3/5 |
+| X 新闻搜索 "Grok Bot"（最近 7 天） | 11-30：线索 3 条；12-14：1 条（Grok University），回原站核实 |
+| `(from:poteto OR from:SamSokolin OR from:ericzakariasson) -is:reply` | 12-14 合并三条团队成员查询：0/25（版本汇总与 changelog 重复） |
+| `(from:LouZettler OR from:icreatelife OR from:jimaggie OR from:fankaishuoai OR from:KimFull OR from:mr_mofun OR from:Jackywine OR from:testingcatalog) (grok OR bot)` | 12-14：0/25（1 条线索：Collaborative Projects） |
+| `"grok bot" (posted OR "without permission" OR "prompt injection" OR approval)` | 11-30：1/20；12-07、12-14 未跑，下轮补跑 |
+| `(grokbot OR "grok bot") ("fast mode" OR "auto" OR model) (usage OR cost OR token) -is:retweet -from:grok` | 2026-12-14 新增：核实"默认 Fast 模式/大上下文翻倍消耗"之类的说法 |
+| `"Grok University" OR "learn.grok.com"` | 2026-12-14 新增：跟踪官方课程与文章更新 |
+
+已删除（12-14）：`"Grok Bot" -is:retweet`（连续零收获/未跑）、`(grokbot OR "grok bot") lang:zh -is:retweet`（两次零收获，并入科研查询）、5 条 11-30 的一次性定向查询（1.3.0、usage reset 等，已过时）。
 
 ## Lessons
 - 2026-11-29：搜索结果里有"19 份官方指南"之类的刷屏营销帖，以及"DAU 60 万""中国不用翻墙"等无法核实的说法，一律不收录。
@@ -75,19 +73,25 @@
 - 2026-12-07：本周 X 上 Grok Bot 帖量暴增，"HOLY F*CK"体营销帖、交易晒单（几十美元变几千）和 @bot/@grok 自动回复占大半，一律不收录；收获仍来自 changelog、`from:bot -is:reply` 和团队成员（@poteto）原帖。
 - 2026-12-07：中文二手转述常夸大（如 Grok for Builders "免费 Ultra"），回原帖核对后只写原帖说法。
 - 2026-12-07：x 连接器 searchPostsAll 的 post.fields 用 note_post（不是 note_tweet）。
+- 2026-12-14：官方 learn.grok.com 的 Grok Bot Best Practices 信息密度高（任务四要素、定岗四行、按 Bot 看用量），比 X 上的二手"技巧帖"可靠，每月复查一次。
+- 2026-12-14：本轮开头 Grok Bot 共享的 X 访问被限流（HTTP 429），按报错给出的时间等待后改为顺序调用即可；不要并发打满。
+- 2026-12-14：额度投诉帖集中出现在每周重置前后，只引用 1–2 条高互动原帖并标未核实，再用官方定价文档对照。
+- 2026-12-14：t.co 短链可用 httpFetch 解析出原帖地址，再用 getPostsById 读文章标题，避免误信中文转述（如把通用 Agent 科研指南说成 Grok Bot 指南）。
 
 ## Open questions
 - cursor.com/grok-bot 页面抓取为空，官方产品页内容待补。
 - 马斯克"成本太高"说法的原帖未找到。
 - Reddit 讨论尚未直接查看。
-- 额度规则（与 Grok、Cursor 共用每周额度池）的最新官方说明：已部分回答（changelog 有用量重置与托盘规则），共享池本身仍待官方文档复核。
-- Sam Sokolin 说的 routine 框架优化细节（"more soon"）待跟进。
-- 科研场景（文献、arXiv）仍没有带出处的真实用户案例。
-- 用户反映云电脑无预警重置、文件权限被还原（如 @Scw2027，12-07），官方是否有说明待查。
-- "群聊里每个 Bot 都消耗你的额度"待官方文档核实。
+- 共享每周额度池：官方定价文档 12-08 仍写每周；有用户称已改为按月合并（@m4rtin_georgiev，12-12），待核实。
+- 默认 Fast 模式、500k 上下文是否让消耗翻倍（@Blacksparooo，12-09，未核实）。
+- 科研场景仍没有带出处的 Grok Bot 真实用户案例；线索：@MushtaqBilalPhD 的研究者 Agent 实战指南（x.com/MushtaqBilalPhD/status/2129968179367559367，通用，标题未点名 Grok Bot）。
+- 用户反映云电脑无预警重置、故障后恢复到旧备份（@Scw2027 12-07、@scottFL 12-11），官方是否有说明待查。
+- "群聊里每个 Bot 都消耗你的额度"：官方最佳实践只确认转派与 Bot 间来回会多耗额度，具体机制待官方文档核实。
+- Collaborative Projects（@testingcatalog 12-11 爆料）等 changelog 出现再写。
 
 ## Run log
 - 2026-11-29：首版。指南 Page 建立，GitHub 镜像首次提交（43c6de1）。
 - 2026-11-30：扫描约 280 条帖子 + 新闻 10 条 + changelog；保留 7 条；指南 7 处修改；新增 core 来源 x.ai/changelog/bot、trial @SamSokolin / @testingcatalog；新增 4 条定向查询；rubric 8/9 通过（最弱：第 2 条提示词模板覆盖）。
 - 2026-11-30（续）：按 Kevin 反馈补开发与科研提示词模板，购物比价不写模板；修订 rubric 第 2 条为开发/科研模板覆盖。
 - 2026-12-07：扫描约 210 条帖子 + 新闻 10 条 + changelog（1.4.0–1.7.0）；保留 8 条；指南 10 处修改；新增 trial @poteto / @swyx / @ericzakariasson，新增 3 条定向查询，改写 2 条查询；rubric 9/9 通过（最弱：第 8 条紧凑度，版本说明散落在多处表格里）。
+- 2026-12-14：扫描约 175 条帖子 + 新闻 10 条 + changelog（1.9.0–1.11.1）+ learn.grok.com + 定价/状态页；保留 9 条；指南 13 处修改；新增 trial learn.grok.com，删除 7 条查询、合并 2 条、新增 2 条；rubric 8/9 通过（未过：第 8 条紧凑度，版本说明继续散落在表格各行）。

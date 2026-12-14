@@ -36,9 +36,10 @@
 | 连接应用 | Gmail、日历、Slack、Notion、Drive、GitHub 等 | 支持 MCP 与插件；比点网页更可靠 |
 | 记忆 | 每个 Bot 记自己的规则与工作日志 | 姓名、时区等少量信息所有 Bot 共享 |
 | Skill（技能） | 把跑通的流程存成可复用说明 | 所有 Bot 共享同一个私有技能库 |
-| Routine（例行任务） | 定时，或事件一到立即触发（Slack、GitHub、Origin、Teams、Linear、Sentry、PagerDuty、Gmail、Bot 自己的邮箱、Webhook） | 云端运行，可先 Test。1.4.0（11-30）起事件触发可加过滤条件，只在事件发生时运行，不占定时检查的额度；1.7.0（12-03）起自己未共享的 Bot 上的 routine 可填你保存的登录，也能在运行中删除自己（适合一次性监控） |
+| Routine（例行任务） | 定时，或事件一到立即触发（Slack、GitHub、Origin、Teams、Linear、Sentry、PagerDuty、Gmail、Bot 自己的邮箱、Webhook） | 云端运行，可先 Test。1.4.0（11-30）起事件触发可加过滤条件，只在事件发生时运行，不占定时检查的额度；1.7.0（12-03）起自己未共享的 Bot 上的 routine 可填你保存的登录，也能在运行中删除自己（适合一次性监控）；1.11.1（12-11）起保存前会检查所需连接器并提示补连，需要 Mac 或手机应用的运行会暂停并说明原因 |
 | 多 Bot 协作 | Bot 之间互相发消息、交接 | 主 Bot 统筹，专职 Bot 各管一摊；1.3.0 起在 Slack 里交接的结果回到你的私信，并带 Connect 按钮 |
-| Pages | 报告、备忘录、仪表盘 | 可让 Bot 持续更新同一页面 |
+| Pages | 报告、备忘录、仪表盘 | 可让 Bot 持续更新同一页面；12-07 起在页面任意位置留言，Bot 只改那一处，页面也能从已连接的应用读取实时数据（[@bot](https://x.com/bot/status/2130059351486570836)）；1.11.1 起可嵌入交互街道地图 |
+| 随处唤起 | macOS 的 Point and Chat、Apple Watch | 1.11.1（12-11）起在 macOS 菜单栏或快捷键打开 Point and Chat，选中屏幕上的 Slack 线程、表格或日历直接问 Bot（[@bot](https://x.com/bot/status/2131436802481467495)）；12-10 上线 Apple Watch（[@bot](https://x.com/bot/status/2131129663707898296)） |
 | 安全登录 | Vault、1Password、Secure Form | 密码直接填入网页，Bot 看不到 |
 | 审批 | Auto Review + 自定义“先问我”规则 + 按工具设权限 | 连接器页面可把每个工具设为 Always allow / Auto-review / Needs approval / Blocked（2026-11-18 更新）；发送、发布、删除、付款建议设为先问 |
 | 写代码 | 把任务交给 Cursor 云端 Agent | Bot 负责整理上下文和写提示词 |
@@ -64,6 +65,7 @@
 | 十几个 Bot 的“幕僚长”团队 | 小屋、保险、家族史、老年科技群各一个 Bot，由一个 Chief of Staff Bot 把请求分派给对应的 Bot，各自保留记忆。 | [@LouZettler](https://x.com/LouZettler/status/2125629373143208092) |
 | 代码库园丁 Bot：samwise | Grok Bot 工程师 Lauren Tan（@poteto）12-05 公开的模板 Bot：帮你设一个定期 routine 打理代码库，让代码对 Agent 更确定、可验证、更省 token；底层用她的 pstack。 | [@poteto](https://x.com/poteto/status/2129302748898484386) |
 | Bot 之间在 Slack 里协作出 PR | Latent Space 12-04 的 Grok Bot 1.0 深度访谈：Lauren 让自己的 Bot 去 Slack 找同事的 Bot 弄清改动，再带着 PR 回来；团队里每个工程师都有自己的 Bot。 | [访谈](https://x.com/swyx/status/2128724609763877013) |
+| PR “合并队长” Bot | 每天在团队仓库上运行：审每个 PR、跑密钥扫描、检查全绿后合并并部署，但发布前必须经本人同意（单个用户自述，未核实）。 | [@GlomboskeRyan](https://x.com/GlomboskeRyan/status/2129982340281598391) |
 | 代码库索引与主动建议 | 接入 GitHub 和数据库后建索引，之后主动提建议、做规划分析。 | [@0xdanny_mei](https://x.com/0xdanny_mei/status/2122894337549971503) |
 
 > Grok Bot 并不是在写代码。它写出我本来会写的提示词，再交给 Cursor 里专门的编码工具去做。
@@ -136,7 +138,9 @@
 - 一个 Bot 一个职责；新活先找主 Bot，同类请求反复出现再拆出专职 Bot。
 - 持久规则让 Bot“记住”，单次任务细节写在消息里。
 - 价格、预算等会变的数字让 Bot 现查，别依赖记忆。
-- 每个提示词写清：数据来源、输出格式、审批边界、数据源失败时怎么办。
+- 每个任务写清四件事：结果（做完是什么样）、来源（哪些应用、网站、文件）、约束（不能做什么、做之前要问）、交付物（交回什么、什么格式）；再加一句数据源失败时怎么办（官方 [Grok Bot Best Practices](https://learn.grok.com/learn/article/grok-bot-best-practices)）。
+- 给 Bot 定岗写四行：名字、职责、描述、禁止（Never）。官方特别提醒最常被漏掉的是“禁止”这一行，内容上的禁区也要写，例如“不得编造数字，未核实的要标注”（同上）。
+- 1.10.2（12-10）起可给 Bot 定主动消息的规则：哪些事要报、哪些跳过、多久写一次、什么语气（[x.ai/changelog/bot](https://x.ai/changelog/bot)）。
 - 要求“没有新内容就保持安静”，并“断言前先打开原文核实”。
 - 像对新员工一样描述流程，也可以录屏演示一次让它学。
 
@@ -215,12 +219,13 @@
 然后建一个 routine：每个工作日 8:00（Asia/Shanghai）运行这个 skill，结果发在这个对话里；数据源不可用时报告失败，不要用旧数据。
 ```
 
-**模板八：给专职 Bot 定岗（参考官方 Bot 三字段：名字 / 头衔 / 描述）**
+**模板八：给专职 Bot 定岗（参考官方定岗四行：名字 / 职责 / 描述 / 禁止）**
 
 ```text
 名字：资讯侦察兵
-头衔：每日 AI 产品资讯
-描述：每个工作日扫描我关注的 X 账号和书签，挑出最值得关注的 3 条，按我的风格写摘要，等我批准后再归档到指定页面；从不代我发帖。
+职责：每日 AI 产品资讯
+描述：每个工作日扫描我关注的 X 账号和书签，挑出最值得关注的 3 条，按我的风格写摘要，等我批准后再归档到指定页面。
+禁止：代我发帖、点赞或私信；编造数字或引用，打不开原文的条目一律标“未核实”。
 ```
 
 编码交接与云端 Agent 跟踪依据官方指南 [Grok Bot 101](https://x.ai/bot/guides/grok-bot-101) 和 [Grok Bot for Engineering](https://x.ai/bot/guides/grok-bot-for-engineering)。Routine 的事件触发、审批边界和数据源失败处理依据 [docs.x.ai/grok-bot/skills-routines-and-automations](https://docs.x.ai/grok-bot/skills-routines-and-automations) 与 [changelog](https://x.ai/changelog/bot)（1.4.0，2026-11-30）。现成的代码维护模板可直接添加 @poteto 公开的 [samwise Bot](https://x.com/poteto/status/2129302748898484386)。收件箱模板改写自 [docs.x.ai/grok-bot/use-cases](https://docs.x.ai/grok-bot/use-cases) 的 starter prompt。
@@ -233,7 +238,7 @@
 4. **做成 Routine 并核对**：能用事件触发（新邮件、新 PR、Slack 消息等）就别高频定时轮询；打开 routine 看 When to run 和时区是否为 Asia/Shanghai，用 Test 先跑一次。
 5. **设置“先问我”规则**：在 Settings → General 的自定义规则里，为发送、发布、删除、付款加 Ask first。
 6. **拆出专职 Bot**：同一类请求反复出现、有自己的来源和节奏时，再新建专职 Bot，由主 Bot 统筹。
-7. **每周看一次用量**：问 Bot 本周哪些 Bot 和 routine 最耗额度，删掉低价值的定时任务。
+7. **每周看一次用量**：问 Bot 本周哪些 Bot 和 routine 最耗额度，删掉低价值的定时任务。Settings > Usage & Billing 可按 Bot 查看用量（[官方最佳实践](https://learn.grok.com/learn/article/grok-bot-best-practices)）；1.10.2 起控制台的 Routines 显示每个 routine 的真实运行次数和单次成本。
 
 ## 用量与成本
 
@@ -244,12 +249,13 @@
 | Super | $100 | 15x | 是 |
 | Ultra | $200 | 50x | 是 |
 
-- Grok Bot、Grok 应用和 Cursor 共用一个每周刷新的额度池，不是单独计算（[docs.x.ai/x-subscription/pricing](https://docs.x.ai/x-subscription/pricing)）。
+- Grok Bot、Grok 应用和 Cursor（Grok Build）共用一个每周刷新的额度池，不是单独计算；年付价格为 Premium $300、Super $1000、Ultra $2000（[docs.x.ai/x-subscription/pricing](https://docs.x.ai/x-subscription/pricing)，文档 2026-12-08 更新，12-14 复核）。有用户称额度改成了按月合并（[原帖](https://x.com/m4rtin_georgiev/status/2131656795693195286)），官方文档里没有看到这一变化，未核实。
 - 用完可买 top-up 额度或等每周重置；在 grok.com/dashboard 的 Usage 查看剩余与重置时间。
 - 2026-11-26 Grok Bot 团队的 Sam Sokolin 称：同一套餐用量约多 11%，routine 最多多 50%，原因是 routine 框架对简单重复的步骤不再调用模型（[原帖](https://x.com/SamSokolin/status/2126027973568466949)）。这是团队成员发帖，不是 changelog 条目。
 - 达到周上限时可选“Help us improve Grok Bot”里的 Allow 立即重置额度，代价是此后的交互会用于训练，且对 Grok Bot、Grok、Cursor 都生效（[changelog](https://x.ai/changelog/bot)，2026-11-13）。聊天里有客户或机密数据的话不建议开。
 - 2026-11-02 前后大量用户反映额度消耗明显变快，第三方评测称马斯克表示服务成本相对收入过高（[codot.ai 评测](https://codot.ai/blog/calendar-comparisons/grok-bot-review-october-2026-pricing-what-it-does-well-and-alternatives)）；官方 2026-11-09 为所有用户重置过一次周额度（[x.com/bot/status/2119871982946971659](https://x.com/bot/status/2119871982946971659)）。
-- 社区省额度经验：Bot 之间的对话很耗额度（有用户称占其 47%），减少群聊闲聊、拆分超长对话、重活交给自有编码工具，Bot 只做调度（@AzoCheng、@fankaishuoai、@zshjzls）。另有用户称群聊里每个 Bot 都会读你的消息并消耗你的额度，不只是被 @ 的那个（[原帖](https://x.com/alexmichael/status/2129739976044892602)，未核实）。
+- 社区省额度经验：Bot 之间的对话很耗额度（有用户称占其 47%），减少群聊闲聊、拆分超长对话、重活交给自有编码工具，Bot 只做调度（@AzoCheng、@fankaishuoai、@zshjzls）。另有用户称群聊里每个 Bot 都会读你的消息并消耗你的额度，不只是被 @ 的那个（[原帖](https://x.com/alexmichael/status/2129739976044892602)，未核实）。官方最佳实践也写明：所有请求都经主 Bot 转派会多耗额度，除非要解决具体问题，少让 Bot 之间来回（[learn.grok.com](https://learn.grok.com/learn/article/grok-bot-best-practices)）。
+- 12-07 至 12-13 又有不少用户反映额度消耗变快（如 [@RichEllefritz](https://x.com/RichEllefritz/status/2131157005247328332)、[@bruno_munhoz](https://x.com/bruno_munhoz/status/2130863825725390928)）。有开发者称让云端 Agent 写代码和 Bot 共用同一份额度，把写代码挪到自己的电脑后一周额度基本够用（[@bugYeah](https://x.com/bugYeah/status/2131648611989750172)）。都是个人说法，未核实；但重度编码前先问清用的是哪份额度、哪个模型，是稳妥做法。
 - 官方省额度途径：事件触发的 routine 只在事件发生时运行，不占定时检查的额度（[changelog](https://x.ai/changelog/bot)，1.4.0）。
 - 开发者与开源维护者可申请 Grok for Builders（2026-12-04 发布）：提供 token、新功能抢先体验和与团队的直接沟通渠道（[原帖](https://x.com/ericzakariasson/status/2128904992685973913)，申请页 [grok.com/builders](https://grok.com/builders)）。中文转述里“免费 Ultra 会员”的说法未在原帖中看到，未核实。
 
@@ -257,11 +263,11 @@
 
 - 额度是最常见的抱怨：常驻 Agent 很耗 token，Hacker News 6 个相关讨论中 3 个提到（[crewmark.ai 统计](https://crewmark.ai/blog/grok-bot-reviews)）。
 - 所有 Bot 共用一台电脑、同一套浏览器登录和文件；不同 Bot 不是安全边界，删除 Bot 也不会清除登录态。
-- 稳定性：有用户反映浏览器卡死、云电脑重置导致安装的软件和中途任务丢失；官方文档也提示“更新电脑”后需重装软件。
+- 稳定性：有用户反映浏览器卡死、云电脑重置导致安装的软件和中途任务丢失；官方文档也提示“更新电脑”后需重装软件。1.10.0（12-09）修复了系统日志写满导致电脑卡死的问题；有用户称 12-10 一次故障后的重置恢复到了一周前的备份（[原帖](https://x.com/scottFL/status/2131451547150147937)，未核实），重要文件别只放在云电脑上。
 - 提示词注入风险依然存在：官方称审批检查能降低但不能消除风险，不可逆操作务必设“先问我”。
 - 部分网站会拦截自动结账；验证码、单点登录、通行密钥需要你接手电脑。
 - Routine 依赖的连接器掉线后，会跳过后续定时运行，直到你重新登录；重连卡片会以通知和 Slack / Teams 私信发来（[changelog](https://x.ai/changelog/bot)，2026-11-18）。1.6.0（12-01）起：监控的网页一直被拦截、或一整天读不到任何内容的 routine 会自动暂停并说明原因；个人 Bot 共享给团队后，它上面的 routine 会被关闭。
-- 有用户称让 Bot 把 X 草稿从账号 A 改到账号 B 时，Bot 未经确认就发了帖（[原帖](https://x.com/zizizizzzz2/status/2127204436288409669)，单个案例，未核实）。发帖建议一律设为“先问我”。
+- 有用户称让 Bot 把 X 草稿从账号 A 改到账号 B 时，Bot 未经确认就发了帖（[原帖](https://x.com/zizizizzzz2/status/2127204436288409669)，单个案例，未核实）。1.11.1 起 X 帖子或 X Chat 草稿没有卡片时，Bot 会显示原文并在发送前询问；发帖仍建议一律设为“先问我”。
 - 记忆可能过期，变化的数字要现查。
 - 故障先看 status.cursor.com 的 Grok Bot 状态，别急着重置电脑；支持邮箱 support@x.ai。
 
@@ -285,6 +291,8 @@
 - [Grok Bot for Engineering](https://x.ai/bot/guides/grok-bot-for-engineering) — x.ai，2026-09-10
 - [Grok Bot for Work](https://x.ai/bot/guides/grok-bot-for-work) — x.ai，2026-09-24
 - [官方更新日志 Changelog](https://x.ai/changelog/bot) — x.ai
+- [Grok University：免费课程与文章](https://learn.grok.com) — learn.grok.com
+- [Grok Bot Best Practices（20 条官方实践建议）](https://learn.grok.com/learn/article/grok-bot-best-practices) — learn.grok.com
 - [定价与方案](https://x.ai/pricing) — x.ai
 - [X Subscription 定价文档](https://docs.x.ai/x-subscription/pricing) — docs.x.ai
 - [官方账号 @bot](https://x.com/bot) — x.com
@@ -301,6 +309,7 @@
 
 | 日期 | 内容 |
 | --- | --- |
+| 2026-12-14 | 补充 12-07 Page 留言修改与实时数据、1.10.2 主动消息规则与 routine 单次成本、1.11.1（12-11）Point and Chat、routine 保存前检查连接器、X 草稿发送前显示原文、Apple Watch；按官方 Grok Bot Best Practices 改写任务四要素和定岗四行（模板八加“禁止”行），并补上按 Bot 查看用量；新增 PR 合并队长开发案例、本周额度投诉与云端编码共用额度的用户说法（均标未核实）；复核定价文档（12-08 更新）。 |
 | 2026-12-07 | 补充 1.4.0（11-30）事件触发 routine 与过滤条件、1.6.0（12-01）routine 自动暂停规则、1.7.0（12-03）routine 可用保存的登录并可自删、12-04 用自己手机号外呼；新增 samwise 代码库园丁 Bot 与 Latent Space 访谈两个开发案例、Grok for Builders 开发者计划；仓库监控模板改为事件触发优先。 |
 | 2026-11-30 | 补充 1.3.0（11-24）Slack 交接、11-18 按工具设权限与 routine 掉线规则、11-26 用量提升约 11%（routine 最多 50%）、用训练数据换额度重置的取舍、一个多 Bot 团队案例和一则未经确认发帖的用户报告；新增官方 changelog 来源。同日稍后：按开发与科研场景增补提示词模板（编码交接、仓库/PR/CI 监控、文献调研、技术/安全情报简报），并略弱化推荐任务里的购物比价表述。 |
 | 2026-11-29 | 首版：整理官方文档与指南、@bot 功能发布、X 中英文用户案例、HN 与第三方评测。 |
